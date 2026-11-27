@@ -303,3 +303,6 @@ combos:
 - p: [23, 24]
   k: Sft+Gui+S
   l: [def]
+- p: [23, 24]
+  k: Alt+F4
+  l: [fun]
