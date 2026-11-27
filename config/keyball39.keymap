@@ -76,6 +76,12 @@
             layers = <0>;
             require-prior-idle-ms = <150>;
         };
+
+        close_window {  // roBa の fun 左内側・下（ESC 親指を押したまま、スクショの位置＝V+B で Alt+F4）
+            bindings = <&kp LA(F4)>;
+            key-positions = <23 24>;
+            layers = <3>;
+        };
     };
 
     macros {
