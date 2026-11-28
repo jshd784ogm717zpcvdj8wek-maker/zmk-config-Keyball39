@@ -26,6 +26,12 @@
     mods = <(MOD_RSFT)>;
 };
 
+// Sticky Shift lets go as soon as the next key goes DOWN, so a fast roll (b then l)
+// gives "Bl" not "BL" (Google IME returns to hiragana after 2 capitals + lowercase)
+&sk {
+    quick-release;
+};
+
 / {
     combos {
         compatible = "zmk,combos";
