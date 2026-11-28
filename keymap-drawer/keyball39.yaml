@@ -306,3 +306,9 @@ combos:
 - p: [23, 24]
   k: Alt+F4
   l: [fun]
+- p: [16, 17]
+  k: {t: '$$mdi:apple-keyboard-shift$$', h: '$$mdi:gesture-tap-hold$$'}
+  l: [def]
+- p: [17, 18]
+  k: $$mdi:alpha-w-box$$
+  l: [def]
