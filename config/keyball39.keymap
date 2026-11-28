@@ -21,6 +21,11 @@
     quick-tap-ms = <0>;
 };
 
+// Caps Word uses right Shift, same as the other shifted keys (Chrome Remote Desktop)
+&caps_word {
+    mods = <(MOD_RSFT)>;
+};
+
 / {
     combos {
         compatible = "zmk,combos";
@@ -82,6 +87,20 @@
             bindings = <&kp LA(F4)>;
             key-positions = <23 24>;
             layers = <3>;
+        };
+
+        sticky_shift {  // J+K: next key only shifted (one capital without the pinky Shift)
+            bindings = <&sk RSHFT>;
+            key-positions = <16 17>;
+            layers = <0>;
+            require-prior-idle-ms = <150>;
+        };
+
+        caps_word {  // K+L: capitals until space/symbol (BL, FAX, PDF)
+            bindings = <&caps_word>;
+            key-positions = <17 18>;
+            layers = <0>;
+            require-prior-idle-ms = <150>;
         };
     };
 
