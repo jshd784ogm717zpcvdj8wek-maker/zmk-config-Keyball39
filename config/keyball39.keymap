@@ -15,10 +15,18 @@
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/pointing.h>
 
-// roBa と同じ押し心地（&lt は ZMK 既定のまま）
+// roBa と同じ押し心地
 &mt {
     flavor = "balanced";
     quick-tap-ms = <0>;
+};
+
+// 2026-12-01: roBa と同じ（roBa 4195038）。親指のレイヤーキー（Space=mouse, Tab=scroll, Enter=sym ...）は
+// 既定の tap-preferred だと 200 ms 前に離すとタップ扱い＝Space 長押し＋クリックが " j" になる。
+// balanced＝親指を押したまま別のキーを押して離したら、その場でホールド扱い。
+// require-prior-idle は入れない（文字の直後の記号で Enter が出るため）。
+&lt {
+    flavor = "balanced";
 };
 
 // Caps Word uses right Shift, same as the other shifted keys (Chrome Remote Desktop)
