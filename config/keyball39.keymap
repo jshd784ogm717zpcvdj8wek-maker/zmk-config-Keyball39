@@ -136,6 +136,22 @@
             #binding-cells = <2>;
             tapping-term-ms = <200>;
         };
+
+        // 2026-12-01: same as roBa 5cc45ca. Space = mouse layer. Hold-preferred, but only the
+        // click keys (J=LCLK 16, L=RCLK 18, -=MCLK 19 on Keyball39) can make it a hold early:
+        // press a click key while Space is down and it is a click right away, even if Space
+        // comes up first. Any other key pressed within 200 ms means Space was a tap.
+        lt_mouse: lt_mouse {
+            compatible = "zmk,behavior-hold-tap";
+            label = "LT_MOUSE";
+            bindings = <&mo>, <&kp>;
+
+            #binding-cells = <2>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <0>;
+            hold-trigger-key-positions = <16 18 19>;
+        };
     };
 
     keymap {
@@ -147,7 +163,7 @@
 &kp Q               &kp W               &kp E               &kp R               &kp T                                                       &kp Y               &kp U               &kp I               &kp O               &kp P
 &kp A               &kp S               &kp D               &kp F               &kp G                                                       &kp H               &kp J               &kp K               &kp L               &kp MINUS
 &kp Z               &kp X               &kp C               &kp V               &kp B                                                       &kp N               &kp M               &kp COMMA           &kp DOT             &mt LS(FSLH) FSLH
-&kp LCTRL           &mt RGUI LGUI       &kp LALT            &lt 5 TAB           &lt 4 SPACE         &lt 3 ESC           &lt 2 KP_ENTER      &lt 6 BSPC                                                  &mt RSHFT LS(SEMI)
+&kp LCTRL           &mt RGUI LGUI       &kp LALT            &lt 5 TAB           &lt_mouse 4 SPACE   &lt 3 ESC           &lt 2 KP_ENTER      &lt 6 BSPC                                                  &mt RSHFT LS(SEMI)
             >;
         };
 
