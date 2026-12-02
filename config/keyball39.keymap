@@ -10,6 +10,9 @@
 //   def 左内側・上              → 同時押し zoom_reset（Keyball 位置 13+14）
 //   def 左内側・下              → 同時押し screenshot（Keyball 位置 23+24）
 // 2026-11-28 追加: scroll レイヤー（Tab 長押し）の A＝LCTRL。押したままボールで拡大縮小（Ctrl+ホイール）。
+// 2026-12-02 追加（roBa 31768b0 と同じ）: scroll の G＝Ctrl+Alt+I（Edge）・K＝Ctrl+Alt+A（ChatGPT 公式アプリ）。
+//   G にあった Ctrl+Alt+G（roBa scroll 右内側・下）は scroll の B（Keyball 位置 24）へ移した。
+//   roBa 5b56b62 のエンコーダ分（音量・ズーム・シート切替・Alt+Tab）は Keyball に無いので入れない。F+G は Ctrl+0 のまま。
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
@@ -216,8 +219,8 @@
             display-name = "scroll";
             bindings = <
 &kp LG(N1)          &kp LG(N2)          &kp LG(N3)          &kp LG(N4)          &kp LG(N5)                                                  &kp LG(N6)          &kp LG(N7)          &kp LG(N8)          &kp LG(N9)          &kp LG(N0)
-&kp LCTRL           &trans              &kp LG(D)           &kp LG(TAB)         &kp LC(LA(G))                                               &kp LC(LA(H))       &mkp LCLK           &none               &mkp RCLK           &mkp MCLK
-&kp LG(LEFT)        &kp LG(DOWN)        &kp LG(UP)          &kp LG(RIGHT)       &none                                                       &kp LC(LA(W))       &kp LC(LA(C))       &kp LC(LA(T))       &kp LC(LA(R))       &kp LC(LA(M))
+&kp LCTRL           &trans              &kp LG(D)           &kp LG(TAB)         &kp LC(LA(I))                                               &kp LC(LA(H))       &mkp LCLK           &kp LC(LA(A))       &mkp RCLK           &mkp MCLK
+&kp LG(LEFT)        &kp LG(DOWN)        &kp LG(UP)          &kp LG(RIGHT)       &kp LC(LA(G))                                               &kp LC(LA(W))       &kp LC(LA(C))       &kp LC(LA(T))       &kp LC(LA(R))       &kp LC(LA(M))
 &kp LS(LG(LEFT))    &trans              &kp LS(LG(RIGHT))   &trans              &trans              &trans              &trans              &trans                                                      &trans
             >;
         };
