@@ -215,17 +215,17 @@ layers:
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: D, h: '$$mdi:apple-keyboard-command$$'}
   - Gui+$$mdi:keyboard-tab$$
-  - Ctl+Alt+G
+  - Ctl+Alt+I
   - Ctl+Alt+H
   - $$mdi:mouse-left-click-outline$$
-  - {t: '$$mdi:minus-circle-outline$$', type: none}
+  - Ctl+Alt+A
   - $$mdi:mouse-right-click-outline$$
   - $$mdi:mouse-scroll-wheel$$
   - Gui+$$mdi:arrow-left-bold$$
   - Gui+$$mdi:arrow-down-bold$$
   - Gui+$$mdi:arrow-up-bold$$
   - Gui+$$mdi:arrow-right-bold$$
-  - {t: '$$mdi:minus-circle-outline$$', type: none}
+  - Ctl+Alt+G
   - Ctl+Alt+W
   - Ctl+Alt+C
   - Ctl+Alt+T
