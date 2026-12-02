@@ -149,6 +149,9 @@
         // Then conversion Space got sluggish (the next key, e.g. Enter, landed on the mouse
         // layer before Space was up), so a Space pressed within 150 ms of another key is
         // always a plain space.
+        // 2026-12-02: Keyball is normal profile (deeper keys than roBa), so a conversion Space
+        // after a pause was sometimes held past 200 ms and typed nothing. retro-tap: Space held
+        // past the tapping term and released with no other key pressed is still a space.
         lt_mouse: lt_mouse {
             compatible = "zmk,behavior-hold-tap";
             label = "LT_MOUSE";
@@ -159,6 +162,7 @@
             tapping-term-ms = <200>;
             quick-tap-ms = <0>;
             require-prior-idle-ms = <150>;
+            retro-tap;
         };
     };
 
