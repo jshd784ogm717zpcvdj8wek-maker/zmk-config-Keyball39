@@ -154,16 +154,19 @@
         // past the tapping term and released with no other key pressed is still a space.
         // 2026-12-03: conversion still stalled when Space came 150-300 ms after the last
         // letter (a short pause before converting). Prior idle 150 -> 300.
+        // 2026-12-07: the prior-idle rule put stray spaces before digits / kana switch typed in
+        // the flow, and the conditional rule was hard to feel. Back to the ZMK default
+        // (tap-preferred, one rule: Space held 150 ms = mouse layer, shorter = space), with the
+        // term cut 200 -> 150. retro-tap kept so a long conversion Space still types a space.
         lt_mouse: lt_mouse {
             compatible = "zmk,behavior-hold-tap";
             label = "LT_MOUSE";
             bindings = <&mo>, <&kp>;
 
             #binding-cells = <2>;
-            flavor = "hold-preferred";
-            tapping-term-ms = <200>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <150>;
             quick-tap-ms = <0>;
-            require-prior-idle-ms = <300>;
             retro-tap;
         };
     };
