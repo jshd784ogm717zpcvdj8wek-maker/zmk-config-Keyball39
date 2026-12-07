@@ -228,10 +228,11 @@
         layer_scroll {
             display-name = "scroll";
             bindings = <
+            // 2026-12-07 Enter thumb (Tab held) = Ctrl+Alt+U = Keyball manual PDF via PowerToys
 &kp LG(N1)          &kp LG(N2)          &kp LG(N3)          &kp LG(N4)          &kp LG(N5)                                                  &kp LG(N6)          &kp LG(N7)          &kp LG(N8)          &kp LG(N9)          &kp LG(N0)
 &kp LCTRL           &kp LC(LA(P))      &kp LG(D)           &kp LG(TAB)         &kp LC(LA(I))                                               &kp LC(LA(H))       &mkp LCLK           &kp LC(LA(A))       &mkp RCLK           &mkp MCLK
 &kp LG(LEFT)        &kp LG(DOWN)        &kp LG(UP)          &kp LG(RIGHT)       &kp LC(LA(G))                                               &kp LC(LA(W))       &kp LC(LA(C))       &kp LC(LA(T))       &kp LC(LA(R))       &kp LC(LA(M))
-&kp LS(LG(LEFT))    &trans              &kp LS(LG(RIGHT))   &trans              &trans              &trans              &trans              &trans                                                      &trans
+&kp LS(LG(LEFT))    &trans              &kp LS(LG(RIGHT))   &trans              &trans              &trans              &kp LC(LA(U))       &trans                                                      &trans
             >;
         };
 
