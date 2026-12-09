@@ -129,6 +129,24 @@
             bindings = <&to 0 &macro_param_1to1 &kp MACRO_PLACEHOLDER>;
             label = "TO_LAYER_0";
         };
+
+        // 2026-12-10: fun T. &kp LC(LA(PAUSE_BREAK)) sent Ctrl, Alt and Break in one report and
+        // full-screen mstsc ignored it (same as roBa Ctrl+Alt+W on 9/25). Press them one at a
+        // time like a person: Ctrl, Alt, tap Break, then let go of Alt and Ctrl.
+        rdp_full: rdp_full {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            label = "RDP_FULL";
+            wait-ms = <30>;
+            tap-ms = <50>;
+            bindings
+                = <&macro_press &kp LCTRL>
+                , <&macro_press &kp LALT>
+                , <&macro_tap &kp PAUSE_BREAK>
+                , <&macro_release &kp LALT>
+                , <&macro_release &kp LCTRL>
+                ;
+        };
     };
 
     behaviors {
@@ -208,7 +226,7 @@
         layer_fun {
             display-name = "fun";
             bindings = <
-&kp F1              &kp F2              &kp F3              &kp F4              &kp LC(LA(PAUSE_BREAK))                                         &trans              &trans              &trans              &trans              &trans
+&kp F1              &kp F2              &kp F3              &kp F4              &rdp_full                                                   &trans              &trans              &trans              &trans              &trans
 &kp F5              &kp F6              &kp F7              &kp F8              &kp LA(F4)                                                  &trans              &trans              &trans              &trans              &trans
 &kp F9              &kp F10             &kp F11             &kp F12             &kp F13                                                     &trans              &trans              &trans              &trans              &trans
 &trans              &trans              &trans              &trans              &trans              &trans              &trans              &kp DEL                                                     &trans
