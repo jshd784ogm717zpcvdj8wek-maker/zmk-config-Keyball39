@@ -133,3 +133,12 @@ void kb_canvas_refresh(void) {
         lv_obj_invalidate(kb_canvas);
     }
 }
+
+void kb_canvas_refresh_rows(int y0, int y1) {
+    if (kb_canvas == NULL) {
+        return;
+    }
+    /* Only these rows go to the panel (the SSD1306 is written in 8-row pages). */
+    lv_area_t a = {.x1 = 0, .y1 = y0, .x2 = KB_W - 1, .y2 = y1};
+    lv_obj_invalidate_area(kb_canvas, &a);
+}

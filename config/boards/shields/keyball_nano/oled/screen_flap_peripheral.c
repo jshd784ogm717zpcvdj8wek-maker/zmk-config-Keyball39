@@ -1,12 +1,13 @@
 /*
  * Keyball39 (wireless, ZMK) custom OLED, design K "split-flap board", left half (peripheral).
  *
- *   [K][B][3][9]  DEPARTURE
- *                 LEFT
- *                 ON TIME 64%     <- linked to the right half / "DELAYED" when the link is lost
+ *   Keyball39 nocturne  <>  Keyball39 noc...   <- rows 0-15, flows to the left (kb_marquee_cols)
+ *   . . . . . . . . . . . . . . . . . . . .
+ *   LEFT  ON TIME               [####  ] 64%  <- "DELAYED" when the link to the right half is lost
  *
  * The left half does not know the layer; it shows its own battery and the link to the right half.
- * The tiles roll again when the link comes back.
+ * Only the 16 marquee rows (2 SSD1306 pages) are sent on each step. ZMK stops the display timer
+ * when the screen blanks on idle, so the marquee stops with it.
  */
 #include <stdio.h>
 
@@ -24,31 +25,73 @@
 #endif
 
 #include "kb_draw.h"
-#include "kb_flap.h"
+#include "oled_assets.h"
 
-#define FLAP_TILES 4
-#define TEXT_X 78
+#define MQ_STEP_MS 60 /* 1 px per step, about 16 px/s */
+#define STATUS_Y 24
+#define DOTS_Y 19
 
 static struct {
     bool connected;
-    bool known;
     uint8_t bat;
-} st;
+    int mq_off; /* strip column shown at x = 0; negative = text still coming in from the right */
+} st = {.mq_off = -KB_W};
+
+static void draw_marquee(void) {
+    kb_fill(0, 0, KB_W - 1, KB_MARQUEE_H - 1, false);
+    for (int x = 0; x < KB_W; x++) {
+        int c = st.mq_off + x;
+        if (c < 0) {
+            continue;
+        }
+        uint16_t v = kb_marquee_cols[c % KB_MARQUEE_W];
+        for (int r = 0; v != 0 && r < KB_MARQUEE_H; r++, v >>= 1) {
+            if (v & 1) {
+                kb_px(x, r, true);
+            }
+        }
+    }
+}
+
+static void draw_battery(int x, int y, uint8_t level) {
+    /* 13x7 body with a nub; the bar inside is 9 px wide */
+    kb_frame(x, y, x + 12, y + 6, true);
+    kb_fill(x + 13, y + 2, x + 13, y + 4, true);
+    int w = (level * 9 + 50) / 100;
+    if (w > 0) {
+        kb_fill(x + 2, y + 2, x + 1 + w, y + 4, true);
+    }
+}
 
 static void redraw(void) {
-    char buf[16];
-
     kb_clear();
-    kb_flap_draw();
-    kb_tiny(TEXT_X, 4, "DEPARTURE", true);
-    kb_tiny(TEXT_X, 14, "LEFT", true);
+    draw_marquee();
+
+    for (int x = 0; x < KB_W; x += 2) {
+        kb_px(x, DOTS_Y, true);
+    }
+
+    int nx = kb_tiny(0, STATUS_Y, "LEFT", true);
+    kb_tiny(nx + 5, STATUS_Y, st.connected ? "ON TIME" : "DELAYED", true);
+
 #if IS_ENABLED(CONFIG_ZMK_BATTERY_REPORTING)
-    snprintf(buf, sizeof(buf), "%s %d%%", st.connected ? "ON TIME" : "DELAYED", st.bat);
-#else
-    snprintf(buf, sizeof(buf), "%s", st.connected ? "ON TIME" : "DELAYED");
+    char buf[8];
+    snprintf(buf, sizeof(buf), "%d%%", st.bat);
+    int tx = KB_W - kb_tiny_width(buf);
+    kb_tiny(tx, STATUS_Y, buf, true);
+    draw_battery(tx - 18, STATUS_Y - 1, st.bat);
 #endif
-    kb_tiny(TEXT_X, 24, buf, true);
+
     kb_canvas_refresh();
+}
+
+static void mq_tick(lv_timer_t *t) {
+    st.mq_off++;
+    if (st.mq_off >= KB_MARQUEE_W) {
+        st.mq_off -= KB_MARQUEE_W;
+    }
+    draw_marquee();
+    kb_canvas_refresh_rows(0, KB_MARQUEE_H - 1);
 }
 
 /* ---------------- link to the right half ---------------- */
@@ -57,15 +100,8 @@ struct kb_link_state {
 };
 
 static void kb_link_update_cb(struct kb_link_state s) {
-    bool back = s.connected && (!st.connected || !st.known);
     st.connected = s.connected;
-    st.known = true;
-    if (back) {
-        kb_flap_set("    ", false);
-        kb_flap_set("KB39", true);
-    } else {
-        redraw();
-    }
+    redraw();
 }
 
 static struct kb_link_state kb_link_get_state(const zmk_event_t *eh) {
@@ -101,14 +137,12 @@ lv_obj_t *zmk_display_status_screen(void) {
     lv_obj_t *screen = lv_obj_create(NULL);
 
     kb_canvas_create(screen);
-    kb_flap_init(FLAP_TILES, 0, 3, 26, 19, redraw);
 #if IS_ENABLED(CONFIG_ZMK_BATTERY_REPORTING)
     kb_bat_init();
 #endif
     kb_link_init();
-    if (!st.connected) {
-        kb_flap_set("KB39", true); /* roll in at start-up even before the link is up */
-    }
+    redraw();
+    lv_timer_create(mq_tick, MQ_STEP_MS, NULL);
 
     return screen;
 }

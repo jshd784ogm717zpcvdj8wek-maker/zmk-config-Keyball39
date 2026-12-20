@@ -33,3 +33,5 @@ void kb_flap_tile(int x, int y, int h, char ch, bool split);
 
 lv_obj_t *kb_canvas_create(lv_obj_t *parent);
 void kb_canvas_refresh(void);
+/* Refresh only rows y0..y1 (inclusive), e.g. a moving band, so less goes over I2C. */
+void kb_canvas_refresh_rows(int y0, int y1);
