@@ -125,7 +125,7 @@ layers:
   - F2
   - F3
   - F4
-  - Ctl+Alt+PAUSE BREAK
+  - '&rdp_full'
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
@@ -306,6 +306,9 @@ combos:
 - p: [23, 24]
   k: Alt+F4
   l: [fun]
+- p: [28, 29]
+  k: Sft+/
+  l: [def]
 - p: [16, 17]
   k: {t: '$$mdi:apple-keyboard-shift$$', h: '$$mdi:gesture-tap-hold$$'}
   l: [def]

@@ -550,11 +550,15 @@ rect.held, rect.combo.held {
 </text>
 </g>
 <g class="combo combopos-9">
+<rect rx="6" ry="6" x="686" y="141" width="28" height="26" class="combo"/>
+<text x="700" y="154" class="combo tap">Sft+/</text>
+</g>
+<g class="combo combopos-10">
 <rect rx="6" ry="6" x="574" y="75" width="28" height="26" class="combo"/>
 <use href="#mdi:apple-keyboard-shift" xlink:href="#mdi:apple-keyboard-shift" x="579" y="79" height="18" width="18.0" class="combo tap glyph mdi:apple-keyboard-shift"/>
 <use href="#mdi:gesture-tap-hold" xlink:href="#mdi:gesture-tap-hold" x="580" y="84" height="15" width="15.0" class="combo hold glyph mdi:gesture-tap-hold"/>
 </g>
-<g class="combo combopos-10">
+<g class="combo combopos-11">
 <rect rx="6" ry="6" x="630" y="75" width="28" height="26" class="combo"/>
 <use href="#mdi:alpha-w-box" xlink:href="#mdi:alpha-w-box" x="635" y="79" height="18" width="18.0" class="combo tap glyph mdi:alpha-w-box"/>
 </g>
@@ -1055,9 +1059,7 @@ rect.held, rect.combo.held {
 <g transform="translate(252, 42)" class="key keypos-4">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
 <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
-<text x="0" y="-4" class="key tap">
-<tspan x="0" dy="-1.2em" style="font-size: 67%">Ctl+</tspan><tspan x="0" dy="1.2em" style="font-size: 67%">Alt+PAUSE</tspan><tspan x="0" dy="1.2em" style="font-size: 67%">BREAK</tspan>
-</text>
+<text x="0" y="-4" class="key tap"><tspan style="font-size: 67%">&amp;rdp_full</tspan></text>
 </g>
 <g transform="translate(504, 42)" class="key trans keypos-5">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans side"/>
