@@ -107,6 +107,13 @@
             layers = <3>;
         };
 
+        question {  // 2026-12-21: . + / together = ? (no wait). Typed fast, the 0.2 s hold of the
+                    // ?/ key often came out as / (= the middle dot in Japanese input).
+            bindings = <&kp LS(FSLH)>;
+            key-positions = <28 29>;
+            layers = <0>;
+        };
+
         sticky_shift {  // J+K: next key only shifted (one capital without the pinky Shift)
             bindings = <&sk RSHFT>;
             key-positions = <16 17>;
@@ -150,6 +157,19 @@
     };
 
     behaviors {
+        // 2026-12-21: the ?/ key (tap = /, hold = ?). Typed fast, the hold (200 ms like &mt)
+        // was often let go too early and gave / (= middle dot). Hold counts from 130 ms here.
+        mt_qmark: mt_qmark {
+            compatible = "zmk,behavior-hold-tap";
+            label = "MT_QMARK";
+            bindings = <&kp>, <&kp>;
+
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <130>;
+            quick-tap-ms = <0>;
+        };
+
         lt_to_layer_0: lt_to_layer_0 {
             compatible = "zmk,behavior-hold-tap";
             label = "LAYER_TAP_TO_0";
@@ -198,7 +218,7 @@
             bindings = <
 &kp Q               &kp W               &kp E               &kp R               &kp T                                                       &kp Y               &kp U               &kp I               &kp O               &kp P
 &kp A               &kp S               &kp D               &kp F               &kp G                                                       &kp H               &kp J               &kp K               &kp L               &kp MINUS
-&kp Z               &kp X               &kp C               &kp V               &kp B                                                       &kp N               &kp M               &kp COMMA           &kp DOT             &mt LS(FSLH) FSLH
+&kp Z               &kp X               &kp C               &kp V               &kp B                                                       &kp N               &kp M               &kp COMMA           &kp DOT             &mt_qmark LS(FSLH) FSLH
 &kp LCTRL           &mt RGUI LGUI       &kp LALT            &lt 5 TAB           &lt_mouse 4 SPACE   &lt 3 ESC           &lt 2 KP_ENTER      &lt 6 BSPC                                                  &mt RSHFT LS(SEMI)
             >;
         };
