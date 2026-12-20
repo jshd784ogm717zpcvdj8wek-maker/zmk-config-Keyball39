@@ -27,8 +27,9 @@ int kb_tiny_width(const char *s);
 /* A 7px tall label in a box; filled = lit box with dark text. Returns the x after the box. */
 int kb_pill(int x, int y, const char *s, bool filled);
 
-/* One split-flap tile (KB_FLAP_W wide) with a character; the tile is lit and the glyph dark. */
-void kb_flap_tile(int x, int y, int h, char ch);
+/* One split-flap tile (KB_FLAP_W wide) with a character; the tile is lit and the glyph dark.
+ * split = draw the dark split line across the middle (used while the tile is turning). */
+void kb_flap_tile(int x, int y, int h, char ch, bool split);
 
 lv_obj_t *kb_canvas_create(lv_obj_t *parent);
 void kb_canvas_refresh(void);

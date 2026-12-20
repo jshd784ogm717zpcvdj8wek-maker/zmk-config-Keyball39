@@ -99,7 +99,7 @@ int kb_pill(int x, int y, const char *s, bool filled) {
     return x + w;
 }
 
-void kb_flap_tile(int x, int y, int h, char ch) {
+void kb_flap_tile(int x, int y, int h, char ch, bool split) {
     kb_fill(x, y, x + KB_FLAP_W - 1, y + h - 1, true);
     const char *p = strchr(kb_flap_chars, ch);
     if (p != NULL && ch != '\0') {
@@ -113,8 +113,11 @@ void kb_flap_tile(int x, int y, int h, char ch) {
             }
         }
     }
-    /* the split in the middle of the board */
-    kb_hline(x, x + KB_FLAP_W - 1, y + h / 2, false);
+    /* The split in the middle of the board, only while the tile is turning. A line left on still
+     * tiles looked like a dead row of pixels on the real panel (2026-12-21). */
+    if (split) {
+        kb_hline(x, x + KB_FLAP_W - 1, y + h / 2, false);
+    }
 }
 
 lv_obj_t *kb_canvas_create(lv_obj_t *parent) {

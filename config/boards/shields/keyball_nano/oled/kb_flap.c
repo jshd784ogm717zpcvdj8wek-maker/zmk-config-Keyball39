@@ -99,6 +99,6 @@ void kb_flap_set(const char *text, bool animate) {
 
 void kb_flap_draw(void) {
     for (int i = 0; i < fb.n; i++) {
-        kb_flap_tile(fb.x0 + i * fb.step, fb.y, fb.h, fb.cur[i]);
+        kb_flap_tile(fb.x0 + i * fb.step, fb.y, fb.h, fb.cur[i], fb.cur[i] != fb.tgt[i]);
     }
 }
